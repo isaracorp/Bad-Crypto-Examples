@@ -265,6 +265,9 @@ function createFileIfMissing(filename, contents) {
   if (path.isAbsolute(filename) || filename.split(/[/\\]/).some(s => s === '..')) {
     throw new Error('Invalid file path');
   }
+  if (path.isAbsolute(filename) || filename.split(/[/\\]/).some(s => s === '..')) {
+    throw new Error('Invalid file path');
+  }
   if (!fs.existsSync(filename)) {
     fs.writeFileSync(filename, contents);
   }
